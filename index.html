@@ -265,6 +265,16 @@
   .maker p { color: var(--ink-soft); margin: 0 0 12px; }
   .maker p:last-child { margin-bottom: 0; }
 
+  /* ---------- Added Dec 2026: catwalk videos ---------- */
+  .catwalk-row { margin-top: 22px; }
+  .catwalk-row h3 { font-size: 1.15rem; margin: 0 0 10px; color: var(--ink); }
+  .reel { display: grid; grid-auto-flow: column; grid-auto-columns: 46%; gap: 12px;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
+  .reel video { width: 100%; aspect-ratio: 9 / 16; display: block; border-radius: 16px;
+    background: #111; box-shadow: 0 8px 24px rgba(0,0,0,0.18); scroll-snap-align: start; object-fit: cover; }
+  .reel-note { font-size: 0.82rem; color: var(--ink-soft); font-style: italic; margin: 6px 0 0; }
+  @media (min-width: 700px) { .reel { grid-auto-columns: 31%; } }
+
   @media (max-width: 520px) {
     .phones { gap: 10px; }
     .phone .frame { max-height: 440px; border-radius: 18px; padding: 4px; }
@@ -349,7 +359,37 @@
       behind a paywall, only the AI depth around them should.</p>
  
   </section>
- 
+
+  <section class="section" id="catwalk">
+    <h2>Styled by Leanne, all year round</h2>
+    <p class="lede">Winter, spring, summer, festival, holiday and autumn &mdash;
+    six looks for womenswear and six for menswear, each styled in Leanne.
+    Swipe to see them all.</p>
+    <div class="catwalk-row">
+      <h3>Womenswear</h3>
+      <div class="reel">
+      <video src="catwalk/womens-1-winter.mp4" poster="catwalk/womens-1-winter.jpg" muted loop playsinline preload="none" aria-label="Womenswear winter look, styled by Leanne"></video>
+      <video src="catwalk/womens-2-spring.mp4" poster="catwalk/womens-2-spring.jpg" muted loop playsinline preload="none" aria-label="Womenswear spring look, styled by Leanne"></video>
+      <video src="catwalk/womens-3-summer.mp4" poster="catwalk/womens-3-summer.jpg" muted loop playsinline preload="none" aria-label="Womenswear summer look, styled by Leanne"></video>
+      <video src="catwalk/womens-4-festival.mp4" poster="catwalk/womens-4-festival.jpg" muted loop playsinline preload="none" aria-label="Womenswear festival look, styled by Leanne"></video>
+      <video src="catwalk/womens-5-holiday.mp4" poster="catwalk/womens-5-holiday.jpg" muted loop playsinline preload="none" aria-label="Womenswear holiday look, styled by Leanne"></video>
+      <video src="catwalk/womens-6-autumn.mp4" poster="catwalk/womens-6-autumn.jpg" muted loop playsinline preload="none" aria-label="Womenswear autumn look, styled by Leanne"></video>
+      </div>
+    </div>
+    <div class="catwalk-row">
+      <h3>Menswear</h3>
+      <div class="reel">
+      <video src="catwalk/mens-1-winter.mp4" poster="catwalk/mens-1-winter.jpg" muted loop playsinline preload="none" aria-label="Menswear winter look, styled by Leanne"></video>
+      <video src="catwalk/mens-2-spring.mp4" poster="catwalk/mens-2-spring.jpg" muted loop playsinline preload="none" aria-label="Menswear spring look, styled by Leanne"></video>
+      <video src="catwalk/mens-3-summer.mp4" poster="catwalk/mens-3-summer.jpg" muted loop playsinline preload="none" aria-label="Menswear summer look, styled by Leanne"></video>
+      <video src="catwalk/mens-4-festival.mp4" poster="catwalk/mens-4-festival.jpg" muted loop playsinline preload="none" aria-label="Menswear festival look, styled by Leanne"></video>
+      <video src="catwalk/mens-5-holiday.mp4" poster="catwalk/mens-5-holiday.jpg" muted loop playsinline preload="none" aria-label="Menswear holiday look, styled by Leanne"></video>
+      <video src="catwalk/mens-6-autumn.mp4" poster="catwalk/mens-6-autumn.jpg" muted loop playsinline preload="none" aria-label="Menswear autumn look, styled by Leanne"></video>
+      </div>
+    </div>
+    <p class="reel-note">Looks styled in the Leanne app, then turned into short
+    catwalk clips with an AI video tool.</p>
+  </section>
 
   <section class="section" id="how-shopping-works">
     <h2>How shopping works in Leanne</h2>
@@ -1216,6 +1256,19 @@
   })();
 </script>
  
+<script>
+  // Catwalk videos: play only while on screen, to save data
+  (function(){
+    var vids=document.querySelectorAll('.reel video');
+    if(!('IntersectionObserver' in window)){vids.forEach(function(v){v.setAttribute('controls','');});return;}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      var v=e.target;
+      if(e.isIntersecting){var p=v.play(); if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}
+      else{v.pause();}
+    });},{threshold:0.6});
+    vids.forEach(function(v){io.observe(v);});
+  })();
+</script>
 <script type="text/javascript" src="https://s.skimresources.com/js/307996X1796292.skimlinks.js"></script>
 <div style="text-align:center; margin: 20px 0;">
   <a href="https://www.facebook.com/profile.php?id=61593941762667" style="margin: 0 10px;">Facebook</a> |
