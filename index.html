@@ -322,7 +322,7 @@
   
   <!-- Left Side: Your beautiful combined image -->
   <div style="flex: 1; min-width: 280px; max-width: 380px;">
-    <img src="Preview.png.PNG" alt="Leanne App Features" style="width: 100%; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
+    <img src="preview.jpg" width="900" height="1125" alt="Leanne App Features" style="width: 100%; border-radius: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.2);">
   </div>
 
   <!-- Right Side: Your looping video walkthrough -->
@@ -1324,6 +1324,10 @@
   (function(){
     var vids=document.querySelectorAll('.reel video');
     if(!('IntersectionObserver' in window)){vids.forEach(function(v){v.setAttribute('controls','');});return;}
+    var pre=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(e.isIntersecting){var v=e.target; v.preload='auto'; pre.unobserve(v);}
+    });},{rootMargin:'600px 600px'});
+    vids.forEach(function(v){pre.observe(v);});
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       var v=e.target;
       if(e.isIntersecting){var p=v.play(); if(p&&p.catch)p.catch(function(){v.setAttribute('controls','');});}
